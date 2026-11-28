@@ -43,16 +43,6 @@ $env:ADMIN_PASSWORD="choose-a-long-password"   # first admin, created only if th
 python -m pytest -q                           # tests use isolated schemas in the same database
 python -m uvicorn api:app --reload            # open http://127.0.0.1:8000 and sign in
 ```
-
-
-## Real login: how it works
-- Passwords hashed with scrypt (random salt); minimum 10 characters. Sessions are server-side (token stored hashed), 12 h, HttpOnly + SameSite=Lax cookie (`COOKIE_SECURE=1` behind HTTPS).
-- State-changing requests need the `X-Requested-With: radar` header (CSRF defense). Login is throttled (5 failures / 10 min per username, per process).
-- Roles: field_engineer (confirms facts), project_director (authorizes), admin (manages users and the demo project only; cannot perform operational actions).
-- Services trust only the role carried by the authenticated user object, never a plain string. All login, logout, failed-login and user-admin events go to the audit log.
-- Audit appends are serialized with a PostgreSQL advisory lock so concurrent users cannot fork the hash chain (tested with 4 threads).
-
-
 ## Rules
 | ID | What it detects |
 |----|-----------------|
