@@ -27,9 +27,11 @@ Industrial projects keep the plan, the supplier deliveries, the quantity estimat
 The core works well. The rules are plain functions with no database inside, so they are easy to test, and every permission check is in one place(services.py). The tests pass on a real PostgreSQL database, and the audit log notices if an old entry is changed. The weak parts are around the core: the data is made up, there are two front ends and only the Streamlit one has every feature, and a few checks (what-if and the impact preview) exist only in the screens. We wrote part of the code with an AI assistant, so reading, testing and fixing it was a big part of the work.
 
 **What the UML diagrams showed** 
+
 Drawing the use cases made us check who can really do what. Comparing the diagrams with the code showed that what-if and the impact preview have no role check on the server, and that the administrator cannot do any project action, which is what I wanted. The sequence diagrams showed that every action follows the same path: check the role, change the data, write the audit entry, recalculate. That made the design much easier to explain. The class diagrams showed that deliveries, specifications and estimates are linked to requirements only by item name, with no foreign key, so one different spelling breaks the link.
 
 **What can be improved** 
+
 First, real data and a way to match item names (codes or aliases). Then several projects with access rights per project, and editing the data inside the app. The web app should get every feature of the Streamlit app with a better design, and the missing checks should move to the server. Smaller things: real date types in the database, password reset by email, HTTPS and a proper deployment, and importing Primavera or MS Project files.
 nsive if you find out on site. We find out from the data."
 
