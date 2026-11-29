@@ -11,12 +11,9 @@ Human-in-the-loop consistency checker that sits on top of existing planning shee
 Both interfaces share the same core rule engine (`radar/`) and PostgreSQL database:
 
 - **Public Web Application (FastAPI):** [https://readiness-radar1.onrender.com](https://readiness-radar1.onrender.com)  
-  *Full multi-user web platform with role-based login, session management, and API documentation (`/docs`).*
+  *Full multi-user web platform you can use (noha/1234567890)for the log in*
 - **Internal Company Dashboard (Streamlit):** [https://readiness-radar-f6z5fud4xti6fbzaqbpbkg.streamlit.app](https://readiness-radar-f6z5fud4xti6fbzaqbpbkg.streamlit.app)  
   *Streamlined internal desktop/company interface designed for quick operational reviews and local deployments.*
-
-> *Note: The FastAPI web app runs on Render's free tier and may take ~30–50 seconds to wake up on the first visit after inactivity.*
-
 ---
 
 ## Architecture
@@ -28,6 +25,7 @@ Streamlit App (app.py) ──────────┘         ├── audit
                                            ├── explainer.py (grounded AI)
                                            ├── pdf_record.py (verification PDF)
                                            └── whatif.py (scenario simulation).
+you can see the Conclusion in Conclusion.md
 
 ```
  ## Run (PostgreSQL + real login)
