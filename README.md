@@ -8,7 +8,7 @@ Human-in-the-loop consistency checker that sits on top of existing planning shee
 
 ## Live Deployments & Interfaces
 
-Both interfaces share the same core rule engine (`radar/`) and PostgreSQL database:
+Both interfaces share the same core rule engine and PostgreSQL database:
 
 - **Public Web Application (FastAPI):** [https://readiness-radar1.onrender.com](https://readiness-radar1.onrender.com)  
   *Full multi-user web platform you can use (noha/1234567890)for the log in*
