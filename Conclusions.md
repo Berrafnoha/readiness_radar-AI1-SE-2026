@@ -21,7 +21,8 @@ Industrial projects keep the plan, the supplier deliveries, the quantity estimat
 
 **Extras:** a What-if simulator (compare two mitigations; costs are editable assumptions), an AI explainer (only rephrases computed facts; falls back to a template), and a simulated offline mode for field updates.
 
-## Quality of the project
+## Conclusion
+**Quality of the project**
 
 The core works well. The rules are plain functions with no database inside, so they are easy to test, and every permission check is in one place(services.py). The tests pass on a real PostgreSQL database, and the audit log notices if an old entry is changed. The weak parts are around the core: the data is made up, there are two front ends and only the Streamlit one has every feature, and a few checks (what-if and the impact preview) exist only in the screens. We wrote part of the code with an AI assistant, so reading, testing and fixing it was a big part of the work.
 
